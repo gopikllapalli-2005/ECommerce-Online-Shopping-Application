@@ -1,12 +1,12 @@
-🛒 E-Commerce Online Shopping Website
+🛒 E-Commerce Online Shopping Application
 
-A full-stack E-Commerce Online Shopping Web Application developed using Python, Django, MySQL, HTML5, CSS3, and JavaScript. This project provides an online shopping platform where users can browse products, explore different categories, search for products, manage shopping carts, and proceed to checkout.
+A full-stack E-Commerce Online Shopping Web Application developed using Python, Django, MySQL, HTML5, CSS3, and JavaScript. This application provides an online shopping platform where users can browse products, explore different categories, search for products, manage shopping carts, and proceed to checkout.
 
 ---
 
-📌 Project Overview
+📌 1. Project Overview
 
-The E-Commerce Online Shopping Website is designed to provide users with a simple and user-friendly online shopping experience.
+The E-Commerce Online Shopping Application is designed to provide users with a simple and user-friendly online shopping experience.
 
 Users can register, log in, browse available products, search and filter products by category, add products to their shopping cart, update quantities, and remove items from the cart.
 
@@ -14,13 +14,13 @@ The application uses Django as the backend framework and MySQL as the database t
 
 ---
 
-🚀 Features
+🚀 2. Features
 
 👤 User Features
 
 - User Registration
 - User Login and Logout
-- Browse All Products
+- Browse Available Products
 - View Products by Category
 - Search Products
 - Filter Products by Category
@@ -28,7 +28,7 @@ The application uses Django as the backend framework and MySQL as the database t
 - Add Products to Shopping Cart
 - Update Product Quantities
 - Remove Products from Cart
-- View Cart Total
+- View Cart Subtotal
 - Checkout Option
 
 🛠️ Admin Features
@@ -42,70 +42,119 @@ The application uses Django as the backend framework and MySQL as the database t
 
 ---
 
-🛒 Shopping Workflow
+🔄 3. Project Workflow
 
-The application follows a simple online shopping workflow:
+The application follows a structured online shopping workflow.
 
-User Registration / Login
-↓
-Browse Product Categories
-↓
-View Available Products
-↓
-Search / Filter Products
-↓
-Add Products to Cart
-↓
-View Shopping Cart
-↓
-Update Product Quantity
-↓
-Calculate Total Amount
-↓
-Proceed to Checkout
+              START
+                |
+                v
+        User Registration
+                |
+                v
+            User Login
+                |
+                v
+      Browse Product Categories
+                |
+                v
+          View Products
+                |
+                v
+      Search / Filter Products
+                |
+                v
+         Select a Product
+                |
+                v
+       Add to Shopping Cart
+                |
+                v
+        View Shopping Cart
+                |
+                v
+     Update Product Quantity
+                |
+                v
+       Remove Items if Needed
+                |
+                v
+      Calculate Cart Subtotal
+                |
+                v
+       Proceed to Checkout
+                |
+                v
+               END
+
+Workflow Explanation
+
+1. User Registration: New users can create an account.
+2. User Login: Registered users can log in to the application.
+3. Browse Categories: Users can explore different product categories.
+4. View Products: Users can view available products and images.
+5. Search and Filter: Users can search for products and filter them by category.
+6. Add to Cart: Users can add selected products to their shopping cart.
+7. Manage Cart: Users can update product quantities or remove items.
+8. Calculate Total: The application calculates the shopping cart subtotal.
+9. Checkout: Users can proceed to the checkout process.
 
 ---
 
-🧱 Project Structure
+🧱 4. Project Structure
 
-E_Commerce_Project/
+ECommerce-Online-Shopping-Application/
 │
-├── manage.py
-│
-├── products/
-│   ├── migrations/
-│   ├── models.py
-│   ├── views.py
-│   ├── urls.py
-│   ├── admin.py
-│   └── tests.py
-│
-├── templates/
-│   ├── home.html
-│   ├── login.html
-│   ├── register.html
-│   ├── categories.html
-│   ├── products.html
-│   └── cart.html
-│
-├── static/
-│   ├── css/
-│   ├── js/
-│   └── images/
-│
-├── media/
-│   └── products/
-│
-├── E_Commerce_Project/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
+├── ecommerce/
+│   │
+│   ├── manage.py
+│   │
+│   ├── products/
+│   │   ├── migrations/
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   ├── admin.py
+│   │   └── tests.py
+│   │
+│   ├── templates/
+│   │   ├── home.html
+│   │   ├── login.html
+│   │   ├── register.html
+│   │   ├── categories.html
+│   │   ├── products.html
+│   │   └── cart.html
+│   │
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   ├── js/
+│   │   │   └── script.js
+│   │   └── images/
+│   │
+│   ├── media/
+│   │   └── products/
+│   │
+│   └── E_Commerce_Project/
+│       ├── settings.py
+│       ├── urls.py
+│       ├── asgi.py
+│       └── wsgi.py
 │
 └── README.md
 
+Folder Description
+
+- products/ – Contains application models, views, URLs, and database logic.
+- templates/ – Stores HTML templates.
+- static/ – Contains CSS, JavaScript, and static images.
+- media/ – Stores uploaded product images.
+- E_Commerce_Project/ – Contains Django project configuration files.
+- manage.py – Used to execute Django management commands.
+
 ---
 
-🗄️ Database
+🗄️ 5. Database
 
 The project uses MySQL as its relational database.
 
@@ -121,7 +170,7 @@ The database manages the following information:
 
 ---
 
-🛠️ Technologies Used
+🛠️ 6. Technologies Used
 
 Frontend
 
@@ -147,7 +196,7 @@ Development Tools
 
 ---
 
-⚙️ Installation and Setup
+⚙️ 7. Installation and Setup
 
 Requirements
 
@@ -159,36 +208,40 @@ Requirements
 
 Step 1: Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/gopikllapalli-2005/ECommerce-Online-Shopping-Application.git
 
 Step 2: Navigate to Project Folder
 
-cd E_Commerce_Project
+cd ECommerce-Online-Shopping-Application
 
-Step 3: Create Virtual Environment
+Step 3: Navigate to Django Project Folder
+
+cd ecommerce
+
+Step 4: Create Virtual Environment
 
 python -m venv venv
 
-Step 4: Activate Virtual Environment
+Step 5: Activate Virtual Environment
 
-Windows:
+For Windows:
 
 venv\Scripts\activate
 
-Step 5: Install Django
+Step 6: Install Dependencies
 
 pip install django mysqlclient
 
-Step 6: Configure MySQL Database
+Step 7: Configure MySQL Database
 
-Create a MySQL database and configure the database credentials in "settings.py".
+Create a MySQL database and configure the database credentials in Django's "settings.py" file.
 
-Step 7: Apply Migrations
+Step 8: Apply Migrations
 
 python manage.py makemigrations
 python manage.py migrate
 
-Step 8: Run the Development Server
+Step 9: Run the Development Server
 
 python manage.py runserver
 
@@ -198,13 +251,13 @@ http://127.0.0.1:8000/
 
 ---
 
-🎯 Project Objective
+🎯 8. Project Objective
 
 The main objective of this project is to gain practical experience in full-stack web application development using Python and Django.
 
 This project demonstrates how frontend technologies, backend frameworks, and relational databases work together to develop a real-world online shopping application.
 
-It also provides practical knowledge of:
+Learning Outcomes
 
 - Django Web Development
 - Database Management using MySQL
@@ -217,7 +270,7 @@ It also provides practical knowledge of:
 
 ---
 
-🔮 Future Enhancements
+🔮 9. Future Enhancements
 
 - Online Payment Gateway Integration
 - Order Tracking
@@ -230,13 +283,17 @@ It also provides practical knowledge of:
 
 ---
 
-👨‍💻 Author
+👨‍💻 10. Author
 
 Gopi Kallapalli
 
 Python Full Stack Developer Learner
 
 Technologies: Python | Django | MySQL | HTML5 | CSS3 | JavaScript | Git | GitHub
+
+GitHub Repository:
+
+https://github.com/gopikllapalli-2005/ECommerce-Online-Shopping-Application
 
 ---
 
