@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - MyShop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .orders-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #ddd;
+        }
+
+        .orders-container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orders-container">
+        <h1>My Orders</h1>
+
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-card">
+                    <h3>Order ID: {{ order.id }}</h3>
+                    <p>Order Date: {{ order.order_date }}</p>
+                    <p>Total Amount: ₹{{ order.total_amount }}</p>
+                    <p>Status: {{ order.status }}</p>
+                    <p>Delivery Address: {{ order.address }}, {{ order.city }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You have not placed any orders yet.</p>
+        {% endif %}
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+    </div>
+
+</body>
+</html>

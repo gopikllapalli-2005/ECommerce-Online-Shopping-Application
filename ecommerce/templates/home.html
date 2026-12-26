@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h2>MyShop</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="{% url 'view_cart' %}">Cart</a>
+
+            {% if user.is_authenticated %}
+                <span>Welcome {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>Welcome to MyShop</h1>
+        <p>Discover Amazing Products at Best Prices</p>
+        <a href="#products" class="shop-btn">Shop Now</a>
+    </section>
+
+<section id="categories">
+    <h2>Shop By Categories</h2>
+
+    <div class="category-list">
+
+        {% for category in categories %}
+
+        <div class="category-item"
+             data-category="{{ category.category_name|escape }}"
+             style="cursor: pointer;">
+
+            {% if category.category_name == "Electronics" %}
+                <img src="{% static 'images/categories/electronics.jpg' %}" alt="Electronics">
+
+            {% elif category.category_name == "Fashion" %}
+                <img src="{% static 'images/categories/fashion.jpg' %}" alt="Fashion">
+
+            {% elif category.category_name == "Home Appliances" %}
+                <img src="{% static 'images/categories/home_appliances.jpg' %}" alt="Home Appliances">
+
+            {% elif category.category_name == "Accessories" %}
+                <img src="{% static 'images/categories/accessories.jpg' %}" alt="Accessories">
+            {% endif %}
+
+            <h3>{{ category.category_name }}</h3>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+    <section id="products">
+        <h2>Our Products</h2>
+
+        <input type="text" id="search"
+               placeholder="Search products..."
+               onkeyup="searchProducts()">
+               <p id="no-results" style="display:none;">
+    No products found!
+</p>
+           <div class="product-list">
+
+    {% for product in products %}
+    <div class="product-card"
+     data-category="{{ product.category.category_name|escape }}">
+
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+        {% else %}
+            <img src="https://placehold.co/150x150?text=No+Image" alt="No Image">
+        {% endif %}
+
+        <h3>{{ product.product_name }}</h3>
+
+        <p>Price: ₹{{ product.price }}</p>
+
+        <p>Stock: {{ product.stock }}</p>
+
+        <p>Category: {{ product.category.category_name }}</p>
+
+     <a href="{% url 'add_to_cart' product.id %}">
+    <button>Add to Cart</button>
+</a>
+
+    </div>
+
+    {% empty %}
+
+        <p>No products available.</p>
+
+    {% endfor %}
+
+</div>
+    </section>
+
+    <footer>
+        <p>© 2026 MyShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+

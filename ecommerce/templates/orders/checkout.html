@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - MyShop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+
+        .checkout-container h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .checkout-section {
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .checkout-section h2 {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-container">
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-section">
+    <h2>Delivery Details</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name:</label>
+        <input type="text" name="full_name" required>
+
+        <br><br>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <br><br>
+
+        <label>Delivery Address:</label>
+        <textarea name="address" rows="4" required></textarea>
+
+        <br><br>
+
+        <label>City:</label>
+        <input type="text" name="city" required>
+
+        <br><br>
+
+        <label>State:</label>
+        <input type="text" name="state" required>
+
+        <br><br>
+
+        <label>PIN Code:</label>
+        <input type="text" name="pincode" required>
+
+        <br><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+</div>
+
+      <div class="checkout-section">
+    <h2>Order Summary</h2>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+
+            <div class="order-product">
+                <h3>{{ item.product.product_name }}</h3>
+
+                <p>Price: ₹{{ item.product.price }}</p>
+
+                <p>Quantity: {{ item.quantity }}</p>
+
+                <p>
+                    Subtotal: ₹{{ item.subtotal|floatformat:2 }}
+                </p>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+        <h3>Total Amount: ₹{{ total_price|floatformat:2 }}</h3>
+
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+
+    </div>
+
+</body>
+</html>

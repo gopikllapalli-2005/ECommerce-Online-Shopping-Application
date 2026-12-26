@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful - MyShop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .success-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+
+        .success-container h1 {
+            color: green;
+        }
+
+        .success-container p {
+            font-size: 18px;
+            margin: 15px;
+        }
+
+        .success-container a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-container">
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you for shopping with MyShop.</p>
+
+        <h3>Order ID: {{ order.id }}</h3>
+
+        <h3>Total Amount: ₹{{ order.total_amount }}</h3>
+
+        <p>Your order status: {{ order.status }}</p>
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+    </div>
+
+</body>
+</html>
